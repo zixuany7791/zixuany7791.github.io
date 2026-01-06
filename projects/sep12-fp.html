@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title class="owner-name">#</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css" type="text/css">
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand owner-name" href="#"></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" id="github" target="_blank">Github</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html#projects">Projects</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- First Container -->
+    <div class="container-fluid bg-1">
+        <div class="container">
+
+            <h1 class="margin text-center">The New Settlement</h1>
+            <p>The "Freedom Project" for SEP12 is a year-long project all about making whatever you want.</p>
+            <p>For this project, I chose to work with my classmates to make a city building simulation game using Godot 4.</p>
+            <p>One of the major challenges I had is when we added trees into the tilemap, it causes issue with in-game structures because we only detect collision between structures, not trees. Therefore, when we place a structure on top of a tree, the tree would still be there and it looks weird.</p>
+
+            <p>Firstly, we need to get the coordinate of every trees that are placed on the tilemap. To do that, we manually iterate through the tilemap and check every used tile's id to see if it matches with the tree tile id.</p>
+            <pre><code class="language-gdscript">
+                var tree_tile_ids = [2]  
+	for pos in $"../trunk".get_used_cells(): 
+		var tile_id = $"../trunk".get_cell_source_id(pos)
+		if tile_id in tree_tile_ids:
+			placed_obstacles[pos] = "trees"
+            </code></pre>
+            <p>However, these coordinates are different kind of coordinates that we used to track in-game structures. The coordinates that we use for structures are based on the mouse position, measured by pixels in viewport. Therefore we need to figure out a way to convert the tile coordinates to viewport coordinates.</p>
+
+            <p>After a long research, we figured out that you can convert the viewport coordinates into local coordinates and then change to tile coordinates.</p>
+            <pre><code class="language-gdscript">
+                $"../../TileMapLayer".local_to_map(
+		$"../../TileMapLayer".to_local(
+			$"../../TileMapLayer/MapCamera".get_screen_transform().affine_inverse() 
+			* get_viewport().get_mouse_position()))
+            </code></pre>
+
+            <p>Throughout this project, I have experienced the challenges of working with a team and learning new tools like Godot 4. Although it is extremely challenging, it is also a very rewarding experience as I have practice problem decomposition and debugging skills. We work through each component of this project starting from adding a movement script into the character to one by one and combine it together to create a playable game.</p>
+
+            <a href="https://github.com/zixuany7791/apcsa-freedom-project/blob/main/README.md">Blog</a><br>
+
+            <!--EXAMPLE OF PREVIEW LINK-->
+            <a href="https://climmygrim.itch.io/the-new-settlement">Preview</a><br>
+            <!--EXAMPLE OF GITHUB LINK-->
+            <a href="https://github.com/zixuany7791/The-New-Settlement">Github</a><br>
+
+
+
+            <div class="row">
+
+                <!--
+                <div class="col-sm-6">
+                    Use this to...
+                </div>
+                <div class="col-sm-6">
+                    ...make two columns
+                </div>
+                -->
+
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <!-- Footer -->
+    <footer class="container-fluid bg-4 text-center">
+        <a href="#" target="_blank" id="fork"><img src="../img/fork.png"></a><br>
+        <a href="https://hstatsep.github.io" target="_blank"><img src="https://hstatsep.github.io/img/hstatsep-logo-small.png" id="sep"></a>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/normalize-whitespace/prism-normalize-whitespace.min.js"></script>
+    <script src="../script.js"></script>
+</body>
+
+</html>
